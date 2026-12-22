@@ -9,6 +9,11 @@ authors:
     affiliation: "University of Toronto"
     email: "ylw.wu@mail.utoronto.ca"
 license: MIT
+repository-code: "https://github.com/seealake/solving-for-skills"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25545970"
+    description: "Zenodo concept DOI for all versions of this archive"
 preferred-citation:
   type: conference-paper
   title: "Solving for Skills: Algebraic Planning from Offline Data"

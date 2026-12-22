@@ -1,11 +1,11 @@
 # Solving for Skills: Algebraic Planning from Offline Data
 
 [![Appendix](https://img.shields.io/badge/Appendix-PDF-b31b1b)](docs/appendix.pdf)
-![AAMAS 2027](https://img.shields.io/badge/AAMAS-2027-0066cc)
+![AAMAS 2027 Proceedings](https://img.shields.io/badge/AAMAS%202027-Proceedings-0066cc)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab)
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-2ea44f)](LICENSE)
 
-Yulong Wu, University of Toronto · AAMAS 2027
+*AAMAS 2027 Proceedings*
 
 The method uses the same effect to label an offline action window and to
 specify a request at deployment. A planner selects a request, a local actor

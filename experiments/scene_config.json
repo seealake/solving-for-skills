@@ -1,0 +1,274 @@
+{
+  "experiment": "scene",
+  "paths": {
+    "output": "results/scene",
+    "raw_dataset": "datasets/scene-play-v0.npz",
+    "public_data": "results/scene_events/scene-play-v0/data.npz",
+    "public_data_summary": "results/scene_events/scene-play-v0/data_summary.json",
+    "phase_segments": "results/scene_segments/phase_segments.npz",
+    "support": "results/scene_segments/support.json"
+  },
+  "data": {
+    "fold_count": 10,
+    "validation_fold": 0,
+    "minimum_macros_per_skill": 20,
+    "minimum_actor_windows_per_group": 20,
+    "normalization_std_floor": 0.05,
+    "maximum_goal_cube_height": 0.11
+  },
+  "seeds": {
+    "master": 20261001,
+    "models": {
+      "actor": [
+        31501,
+        31502,
+        31503,
+        31504,
+        31505,
+        31506,
+        31507,
+        31508
+      ],
+      "iql": [
+        32501,
+        32502,
+        32503,
+        32504,
+        32505,
+        32506,
+        32507,
+        32508
+      ],
+      "lavl": [
+        34501,
+        34502,
+        34503,
+        34504,
+        34505,
+        34506,
+        34507,
+        34508
+      ]
+    },
+    "purposes": {
+      "initialization": 1,
+      "sampling": 2,
+      "validation": 3,
+      "evaluation": 4
+    },
+    "evaluation_start": 46000,
+    "probe_start": 46100,
+    "development_start": 46200
+  },
+  "environment": {
+    "class": "ogbench.manipspace.envs.scene_env.SceneEnv",
+    "kwargs": {
+      "env_type": "scene"
+    },
+    "horizon": 750,
+    "tasks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "success_tolerance": 0.04,
+    "scoring_slack": 1e-06
+  },
+  "semantics": {
+    "inside_cube_z": [
+      0.045,
+      0.11
+    ],
+    "inside_cube_y_max": -0.15,
+    "drawer_bounds": [
+      -0.16,
+      0.0
+    ],
+    "drawer_open_threshold": -0.08,
+    "window_open_threshold": 0.1,
+    "window_endpoints": [
+      0.0,
+      0.2
+    ],
+    "goal_region_margin": 0.032,
+    "closure_grid_points": 65,
+    "cube_goal_check": 0.034,
+    "mechanism_goal_check": 0.018,
+    "candidate_duplicate_tolerance": 1e-06,
+    "support_neighborhood": 0.02,
+    "placement_score_weights": {
+      "drawer_error": 40.0,
+      "cube_error": 10.0
+    }
+  },
+  "execution": {
+    "phase_names": [
+      "manipulation",
+      "handover"
+    ],
+    "operation_tolerances": {
+      "button0": 0.001,
+      "button1": 0.001,
+      "drawer": 0.022,
+      "window": 0.022,
+      "cube": 0.02
+    },
+    "handover_steps": 48,
+    "clear_hand_z": 0.18,
+    "maximum_contact": 0.15,
+    "maximum_gripper_observation": 0.9,
+    "clear_frames": 3,
+    "methods": [
+      "full",
+      "skill_iql",
+      "lavl",
+      "point",
+      "no_handover"
+    ]
+  },
+  "training": {
+    "actor": {
+      "updates": 100000,
+      "batch_size": 256,
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr": 0.0003,
+      "block_updates": 100,
+      "checkpoint_interval": 10000,
+      "log_interval": 1000
+    },
+    "iql": {
+      "updates": 1000000,
+      "batch_size": 1024,
+      "hidden_dims": [
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "candidate_embedding_dims": [
+        256,
+        1024
+      ],
+      "lr": 0.0003,
+      "discount": 0.999,
+      "expectile": 0.9,
+      "alpha": 1.0,
+      "tau": 0.005,
+      "weight_cap": 100.0,
+      "actor_loss": "candidate_region_awr",
+      "value_goal_probabilities": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "actor_goal_probabilities": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "block_updates": 10,
+      "checkpoint_interval": 25000,
+      "log_interval": 1000
+    },
+    "lavl": {
+      "updates": 1000000,
+      "encoder": null,
+      "frame_stack": null,
+      "discount": 0.998,
+      "expectile": 0.7,
+      "smoothness_weight": 10.0,
+      "high_actor_rep_grad": false,
+      "low_actor_rep_grad": false,
+      "high_alpha": 1.0,
+      "low_alpha": 3.0,
+      "subgoal_steps": 10,
+      "block_updates": 10,
+      "checkpoint_interval": 25000,
+      "log_interval": 1000
+    }
+  },
+  "evaluation": {
+    "resets_per_task": 20,
+    "probe_resets_per_type": 10,
+    "trace_reset_offsets": [
+      0
+    ],
+    "lavl_batch_size": 1,
+    "backends": {
+      "structured": "cpu",
+      "lavl": "gpu"
+    },
+    "bootstrap_replicates": 20000
+  },
+  "probes": {
+    "context_task": 4,
+    "types": [
+      "button0",
+      "button1",
+      "drawer",
+      "window",
+      "cube_table",
+      "cube_drawer"
+    ],
+    "table_target_strategy": "observed_training_medoid",
+    "insertion_target_strategy": "most_supported_relative_center"
+  },
+  "development": {
+    "update_limit": 100000,
+    "reset_limit": 200,
+    "smoke_updates": 200,
+    "actor_updates": 5000
+  },
+  "resources": {
+    "cpu_budget": 25,
+    "gpu_training_workers": 2,
+    "gpu_evaluation_workers": 2,
+    "gpu_total_workers": 4,
+    "training_cpus_per_worker": 4,
+    "actor_workers": 2,
+    "actor_cpus_per_worker": 2,
+    "statistics_cpus": 2,
+    "reserved_cpus": 1,
+    "minimum_free_gpu_gib": 4.0,
+    "poll_seconds": 10,
+    "structured_evaluation_cpus": 1,
+    "gpu_evaluation_cpus": 2,
+    "maximum_retries": 0,
+    "completion_slack": 1.3
+  },
+  "preflight": {
+    "replica": 0,
+    "batch_size": 128,
+    "planner_samples": 512,
+    "planner_equivalence_tolerance": 1e-06,
+    "benchmark_warmup_blocks": 2,
+    "benchmark_timed_blocks": 20,
+    "integration_resets_per_task": 1
+  },
+  "analysis": {
+    "primary_methods": [
+      "full",
+      "skill_iql",
+      "lavl"
+    ],
+    "mechanism_methods": [
+      "point",
+      "no_handover"
+    ],
+    "budget_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "bootstrap_seed": 46701,
+    "confidence": 0.95,
+    "bootstrap_chunk_size": 100
+  },
+  "enforce_device_placement": false
+}

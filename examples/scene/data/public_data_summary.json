@@ -1,0 +1,86 @@
+{
+  "dataset": "scene-play-v0",
+  "episodes": 1000,
+  "rows": 1001000,
+  "train_segments": {
+    "button0": 3184,
+    "button1": 3066,
+    "drawer": 2731,
+    "window": 3044,
+    "cube": 3308
+  },
+  "validation_segments": {
+    "button0": 377,
+    "button1": 353,
+    "drawer": 291,
+    "window": 335,
+    "cube": 363
+  },
+  "train_cube_insertion_segments": 245,
+  "train_cube_table_segments": 3063,
+  "duration_quantiles": {
+    "button0": [
+      44.0,
+      58.0,
+      58.0
+    ],
+    "button1": [
+      44.0,
+      58.0,
+      58.0
+    ],
+    "drawer": [
+      51.0,
+      70.0,
+      76.0
+    ],
+    "window": [
+      53.0,
+      72.0,
+      73.0
+    ],
+    "cube": [
+      95.0,
+      106.0,
+      110.0
+    ]
+  },
+  "option_horizons": [
+    73,
+    73,
+    95,
+    92,
+    138
+  ],
+  "coupling_samples": 8590,
+  "drawer_cube_beta_ls": [
+    -0.0042181964963674545,
+    -0.9214669466018677,
+    0.0001665979652898386
+  ],
+  "drawer_cube_beta": [
+    -0.001591286389157176,
+    -0.9933343529701233,
+    4.671881106332876e-05
+  ],
+  "coupling_rmse": [
+    0.0010562390089035034,
+    0.0038706278428435326,
+    0.002938430057838559
+  ],
+  "successful_motion_lock_contexts": {
+    "drawer_lock_1": 3022,
+    "window_lock_1": 3379
+  },
+  "insertion_target_median": [
+    0.331144779920578,
+    -0.24120306968688965,
+    0.0659860149025917
+  ],
+  "split": "episode index modulo 10: 0 validation, 1-9 training",
+  "training_fields": [
+    "observations",
+    "actions",
+    "terminals"
+  ]
+}

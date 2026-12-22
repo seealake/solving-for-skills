@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+datasets/
+results/
+tools/
+wandb/
+*.pkl
+*.pkl.gz
+*.pt
+*.pth
+*.ckpt
+*.mp4
+*.sqlite
+*.sqlite-journal
+
+# Non-Python resources installed by setup_environment_assets.py
+/ogbench/manipspace/descriptions/
+/ogbench/locomaze/assets/
+/ogbench/online_locomotion/assets/

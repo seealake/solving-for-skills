@@ -1,0 +1,70 @@
+{
+  "complete": true,
+  "environment": "puzzle-4x4-play-v0",
+  "dataset": "datasets/puzzle-4x4-play-v0.npz",
+  "n_bits": 16,
+  "n_skills": 16,
+  "trajectories_total": 1000,
+  "transitions_total": 1001000,
+  "events_total": 30031,
+  "rank": 12,
+  "nullity": 4,
+  "pivot_cols": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    13
+  ],
+  "free_cols": [
+    10,
+    12,
+    14,
+    15
+  ],
+  "dictionary_folds_equal": true,
+  "matches_true_lightsout_set": true,
+  "no_fit_or_guard_extra_effect": true,
+  "guard_used_for_model_fitting": false,
+  "min_fit_coverage_h48": 0.998,
+  "role_trajectory_counts": {
+    "dictionary_0": 100,
+    "dictionary_1": 100,
+    "fit": 600,
+    "guard": 200
+  },
+  "role_event_counts": {
+    "dictionary_0": 3005,
+    "dictionary_1": 2999,
+    "fit": 18020,
+    "guard": 6007
+  },
+  "min_skill_count_fit": 1072,
+  "min_skill_count_guard": 347,
+  "design_fit_coverage": [
+    0.9986329460013671,
+    1.0,
+    0.9993065187239945,
+    0.9981012658227848,
+    0.9993279569892473,
+    0.9980119284294234,
+    0.9993127147766323,
+    0.9993122420907841,
+    0.9993220338983051,
+    0.998,
+    1.0,
+    0.9993342210386151,
+    0.9986702127659575,
+    1.0,
+    1.0,
+    0.9980119284294234
+  ],
+  "wall_seconds": 3.083341205958277
+}

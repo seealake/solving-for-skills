@@ -1,0 +1,6 @@
+{
+  "complete": true,
+  "cpu_eligible": true,
+  "cpu_batch_size": 16,
+  "gpu_batch_size": 16
+}

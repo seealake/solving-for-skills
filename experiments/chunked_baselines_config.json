@@ -1,0 +1,93 @@
+{
+  "experiment": "chunked_baselines_v1",
+  "output": "results/chunked_baselines_v1",
+  "python": "python",
+  "master_seed": 20261003,
+  "replicas": 8,
+  "environments": {
+    "puzzle_4x5": {
+      "id": 45,
+      "dataset": "datasets/puzzle-4x5-play-v0.npz",
+      "methods": [
+        "DQC"
+      ],
+      "observation_dim": 99,
+      "action_dim": 5,
+      "horizon": 1000,
+      "task_file": "examples/puzzle_evaluation/tasks/puzzle_4x5/variant_0/tasks.json",
+      "reset_root": "examples/puzzle_evaluation/resets/puzzle_4x5/variant_0",
+      "training_episodes": 3000,
+      "split": "all original play trajectories",
+      "evaluation_shards": 13
+    },
+    "puzzle_4x6": {
+      "id": 46,
+      "dataset": "datasets/puzzle-4x6-play-v0.npz",
+      "methods": [
+        "DQC"
+      ],
+      "observation_dim": 115,
+      "action_dim": 5,
+      "horizon": 1000,
+      "task_file": "examples/puzzle_evaluation/tasks/puzzle_4x6/variant_0/tasks.json",
+      "reset_root": "examples/puzzle_evaluation/resets/puzzle_4x6/variant_0",
+      "training_episodes": 5000,
+      "split": "all original play trajectories",
+      "evaluation_shards": 13
+    },
+    "scene": {
+      "id": 47,
+      "dataset": "datasets/scene-play-v0.npz",
+      "methods": [
+        "CTA"
+      ],
+      "observation_dim": 40,
+      "action_dim": 5,
+      "horizon": 750,
+      "training_episodes": 900,
+      "split": "original episode id modulo 10 is nonzero",
+      "fold_count": 10,
+      "validation_fold": 0,
+      "reference_root": "examples/scene/resets",
+      "evaluation_seed_start": 46000,
+      "evaluation_shards": 5
+    }
+  },
+  "method_ids": {
+    "DQC": 6,
+    "CTA": 7
+  },
+  "training": {
+    "updates": 1000000,
+    "prefetch_batches": 10,
+    "log_interval": 1000,
+    "checkpoint_interval": 25000
+  },
+  "evaluation": {
+    "resets_per_task": 20,
+    "maximum_batch_size": 16,
+    "matrix_precision": "highest",
+    "policy_key": "SeedSequence(master,environment,method,replica,3,panel,task,reset), folded by primitive action index at request boundary",
+    "error_policy": "Numerical or environment errors fail the task; retries use the same reset and policy seeds."
+  },
+  "cpu_policy": {
+    "absolute_action_tolerance": 1e-05,
+    "maximum_seconds_per_primitive_action": 0.02,
+    "samples": 64
+  },
+  "preflight": {
+    "updates": 4,
+    "resume_after": 2,
+    "integration_steps": 8,
+    "formal_network_and_batch": true
+  },
+  "analysis": {
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 2026100301,
+    "families": "Holm across three added native contrasts separately for success and action cost; original families unchanged",
+    "primary": "Ours versus DQC Puzzle4x5, DQC Puzzle4x6, CTA Scene",
+    "secondary": "New-target and action-budget curves descriptive"
+  },
+  "scope": "Approved 24 models / 24M training steps / 40800 goal episodes. Original play sizes, DQC public binary goals, CTA common Scene 900/100 split. No noisy expansion.",
+  "enforce_device_placement": false
+}

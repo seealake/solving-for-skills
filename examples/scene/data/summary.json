@@ -1,0 +1,31 @@
+{
+  "train_episodes": 900,
+  "validation_episodes": 100,
+  "observations": 1001000,
+  "observation_dim": 40,
+  "semantic_dim": 7,
+  "action_dim": 5,
+  "high_observation_dim": 50,
+  "request_feature_dim": 20,
+  "train_macros": 15062,
+  "validation_macros": 1701,
+  "max_macro_actions": 143,
+  "macro_counts": {
+    "0": 3109,
+    "1": 2997,
+    "2": 2712,
+    "3": 3011,
+    "4": 3233
+  },
+  "excluded": {
+    "missing_phase": 284,
+    "suspended_global_endpoint": 3
+  },
+  "source_fields": [
+    "public observations",
+    "actions",
+    "trajectory boundaries"
+  ],
+  "targets": "Actual observed local endpoints; no quantization of critic actions",
+  "global_goals": "Observed completed manipulation/handover endpoints; only training trajectories for gradients"
+}

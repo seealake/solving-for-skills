@@ -1,0 +1,97 @@
+{
+  "experiment": "play_baselines_v1",
+  "dataset_regime": "play",
+  "output": "results/play_baselines_v1",
+  "python": "python",
+  "master_seed": 20261002,
+  "replicas": 8,
+  "environments": {
+    "puzzle_4x5": {
+      "id": 45,
+      "dataset": "datasets/puzzle-4x5-play-v0.npz",
+      "methods": [
+        "SHARSA",
+        "LAVL"
+      ],
+      "observation_dim": 99,
+      "action_dim": 5,
+      "horizon": 1000,
+      "task_file": "examples/puzzle_evaluation/tasks/puzzle_4x5/variant_0/tasks.json",
+      "reset_root": "examples/puzzle_evaluation/resets/puzzle_4x5/variant_0",
+      "training_episodes": 3000,
+      "split": "all original play trajectories",
+      "evaluation_shards": 13
+    },
+    "scene": {
+      "id": 47,
+      "dataset": "datasets/scene-play-v0.npz",
+      "methods": [
+        "GCBC",
+        "GCIQL",
+        "HIQL",
+        "SHARSA"
+      ],
+      "observation_dim": 40,
+      "action_dim": 5,
+      "horizon": 750,
+      "training_episodes": 900,
+      "split": "original episode id modulo 10 is nonzero",
+      "fold_count": 10,
+      "validation_fold": 0,
+      "reference_root": "examples/scene/resets",
+      "evaluation_seed_start": 46000,
+      "evaluation_shards": 5
+    }
+  },
+  "method_ids": {
+    "GCBC": 1,
+    "GCIQL": 2,
+    "HIQL": 3,
+    "SHARSA": 4,
+    "LAVL": 5
+  },
+  "overrides": {
+    "GCBC": {},
+    "GCIQL": {
+      "alpha": 1.0
+    },
+    "HIQL": {
+      "high_alpha": 3.0,
+      "low_alpha": 3.0,
+      "subgoal_steps": 10
+    },
+    "SHARSA": {},
+    "LAVL": {
+      "discount": 0.998,
+      "expectile": 0.7,
+      "smoothness_weight": 10.0,
+      "high_actor_rep_grad": false,
+      "low_actor_rep_grad": false,
+      "high_alpha": 1.0,
+      "low_alpha": 3.0,
+      "subgoal_steps": 10
+    }
+  },
+  "training": {
+    "updates": 1000000,
+    "block_updates": 10,
+    "log_interval": 1000,
+    "checkpoint_interval": 25000
+  },
+  "evaluation": {
+    "resets_per_task": 20,
+    "puzzle_batch_size": 16,
+    "scene_batch_size": 1,
+    "temperature": 0.0
+  },
+  "preflight": {
+    "updates": 20,
+    "batch_size": 128,
+    "reset_offset": 19
+  },
+  "resources": {
+    "training_cpus": 4,
+    "evaluation_cpus": 2
+  },
+  "scope": "Common play-data reference learners; no method selection or hyperparameter tuning on evaluation outcomes. Puzzle uses the full original play data; Scene uses the same 900 original training episodes as the existing formal methods."
+}

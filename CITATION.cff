@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Solving for Skills: Algebraic Planning from Offline Data"
+message: "If you use this code, data, or technical appendix, please cite the AAMAS 2027 paper."
+type: software
+authors:
+  - family-names: Wu
+    given-names: Yulong
+    orcid: "https://orcid.org/0009-0002-7106-7731"
+    affiliation: "University of Toronto"
+    email: "ylw.wu@mail.utoronto.ca"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Solving for Skills: Algebraic Planning from Offline Data"
+  authors:
+    - family-names: Wu
+      given-names: Yulong
+      orcid: "https://orcid.org/0009-0002-7106-7731"
+      affiliation: "University of Toronto"
+  collection-title: "Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027)"
+  year: 2027

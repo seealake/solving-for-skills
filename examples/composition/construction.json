@@ -1,0 +1,11 @@
+{
+  "all_possible_training_pairs": 699805,
+  "development_tasks": 60,
+  "fit_semantic_states": 86653,
+  "historical_pairs": 1377,
+  "long_tasks": 48,
+  "pair_exclusion": "All directed within-clip semantic pairs in both H/R, historical tasks, and other new tasks",
+  "primary_common_initial_blocks": 22,
+  "primary_tasks": 48,
+  "probe_contexts": 240
+}

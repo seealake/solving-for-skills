@@ -1,0 +1,11 @@
+# Optional environment for Appendix D.5 (Franka Kitchen composition study).
+# Install in a separate virtual environment or alongside the core packages.
+torch>=2.4
+numpy>=1.26
+scipy>=1.13
+gymnasium>=1.0
+gymnasium-robotics>=1.3
+mujoco>=3.1
+minari>=0.5
+h5py>=3.10
+pytest>=8.0

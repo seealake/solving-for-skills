@@ -1,0 +1,118 @@
+{
+  "experiment": "puzzle_skill_iql_v1",
+  "output": "results/puzzle_skill_iql",
+  "python": "python",
+  "master_seed": 20261002,
+  "environments": {
+    "puzzle_4x5": {
+      "id": 45,
+      "effects": 20,
+      "episodes": 3000
+    },
+    "puzzle_4x6": {
+      "id": 46,
+      "effects": 24,
+      "episodes": 5000
+    }
+  },
+  "replicas": 8,
+  "actor_seeds": [
+    2501,
+    2502,
+    2503,
+    2504,
+    2505,
+    2506,
+    2507,
+    2508
+  ],
+  "training": {
+    "updates": 1000000,
+    "batch_size": 1024,
+    "scan_steps": 10,
+    "checkpoint_interval": 25000,
+    "log_interval": 1000,
+    "discount": 0.999,
+    "expectile": 0.9,
+    "learning_rate": 0.0003,
+    "actor_hidden_dims": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "value_hidden_dims": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "effect_embedding_dims": [
+      256,
+      1024
+    ],
+    "alpha": 1.0,
+    "tau": 0.005,
+    "weight_cap": 100.0,
+    "macro_horizon": 48,
+    "value_goal_probabilities": [
+      0.2,
+      0.5,
+      0.3
+    ],
+    "actor_goal_probabilities": [
+      0.0,
+      0.5,
+      0.5
+    ],
+    "goal_scope": "same_original_episode_including_terminal_observation",
+    "selector_training_roles": [
+      "dictionary_0",
+      "dictionary_1",
+      "fit",
+      "guard"
+    ],
+    "actor_guard_role": "historical_dictionary_and_actor_certification_only_not_selector_holdout",
+    "sampler": "uniform_effect_then_uniform_true_single_event_window; no artificial episode cuts",
+    "development_updates_maximum": 100
+  },
+  "evaluation": {
+    "methods": [
+      "ALG-local",
+      "Skill-IQL"
+    ],
+    "panels": {
+      "official": 5,
+      "new_targets": 120
+    },
+    "resets": 20,
+    "horizon": 1000,
+    "option_horizon": 48,
+    "recovery": "one_zero_action_after_no_event_timeout",
+    "parent_calls": 0,
+    "fresh_tasks_per_shard": 10
+  },
+  "analysis": {
+    "bootstrap_draws": 20000,
+    "primary_panel": "official",
+    "primary_contrasts": "ALG-local minus Skill-IQL separately in both environments",
+    "families": "Holm across two environments separately for success and action cost",
+    "test": "two_sided_null_centered_crossed_bootstrap",
+    "native_tasks": "five fixed equally weighted tasks",
+    "fresh_tasks": "secondary descriptive; resample tasks within fixed residual strata",
+    "budget_fractions": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "resources": {
+    "checkpoint_write_safety_factor": 1.1,
+    "checkpoint_metadata_allowance_mib": 16,
+    "gpu_training_cpus": 4,
+    "cpu_evaluation_cpus": 1,
+    "report_cpus": 2
+  }
+}

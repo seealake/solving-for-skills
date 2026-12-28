@@ -1,6 +1,6 @@
 # Solving for Skills: Algebraic Planning from Offline Data
 
-[![Appendix](https://img.shields.io/badge/Appendix-PDF-b31b1b)](docs/appendix.pdf)
+[![Paper](https://img.shields.io/badge/Paper-alphaXiv-b31b1b)](https://www.alphaxiv.org/abs/2612.algebraic-planning-offline-data)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25545970.svg)](https://doi.org/10.5281/zenodo.25545970)
 ![AAMAS 2027 Proceedings](https://img.shields.io/badge/AAMAS%202027-Proceedings-0066cc)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab)
